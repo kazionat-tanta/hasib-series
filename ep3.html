@@ -33,6 +33,10 @@
   .note{font-size:14px;color:var(--mut);margin-top:14px}
   .badge{display:inline-block;background:#123; border:1px solid #1e344c;color:var(--sky);
     border-radius:8px;padding:2px 9px;font-size:13px;margin-inline-end:6px}
+
+  .nav-ep{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+  .nav-ep a{text-decoration:none;border:1px solid rgba(120,170,230,.45);border-radius:999px;padding:6px 14px;font-size:14px;color:#dbe7f6;background:rgba(18,30,50,.55)}
+  .nav-ep a.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -43,9 +47,15 @@
     <span class="pill">الحلقة ٣ من ٣</span>
   </header>
 
+  <div class="nav-ep">
+  <a href="./">الحلقة ١</a>
+  <a href="ep2.html">الحلقة ٢</a>
+  <a href="ep3.html" class="on">الحلقة ٣</a>
+  </div>
+
   <h1>الحلقة ٣ — ويندوز عملي</h1>
   <p class="sub">جولة عملية على ويندوز ١١: الملفات والمجلدات، النوافذ والبحث، لوحة التحكم، تثبيت البرامج وإزالتها، الرسام، ضغط الملفات، والتخزين السحابي.
-     مدة الحلقة ١٠:١٥ — كل الشاشات من المادة الأصلية، والمصادر مذكورة في آخر الفيديو وأسفل الصفحة.</p>
+     مدة الحلقة <bdi dir="ltr">١٠:١٥</bdi> — كل الشاشات من المادة الأصلية، والمصادر مذكورة في آخر الفيديو وأسفل الصفحة.</p>
 
   <div class="player">
     <video id="v" controls preload="metadata" playsinline poster="">
