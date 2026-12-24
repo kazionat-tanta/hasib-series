@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلسلة الحاسب الآلي — الحلقة ٢</title>
+<style>
+  :root{--navy:#0b1526;--navy2:#101d32;--sky:#38bdf8;--gold:#e0b457;--txt:#eaf2fb;--mut:#9fb2c8}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,var(--navy),var(--navy2));color:var(--txt);
+       font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{font-weight:700;font-size:20px;color:var(--gold)}
+  .pill{background:#16263d;border:1px solid #21374f;color:var(--mut);font-size:13px;padding:4px 12px;border-radius:99px}
+  h1{font-size:30px;margin:6px 0 4px}
+  .sub{color:var(--mut);margin:0 0 22px}
+  .player{position:relative;background:#000;border-radius:18px;overflow:hidden;border:1px solid #1e344c}
+  video{display:block;width:100%;height:auto}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:26px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:#111f33;border:1px solid #1e344c;border-radius:16px;padding:18px 20px}
+  h2{font-size:19px;margin:0 0 12px;color:var(--sky)}
+  ol.ch{margin:0;padding:0;list-style:none;counter-reset:c}
+  ol.ch li{counter-increment:c;margin-bottom:6px}
+  ol.ch button{width:100%;text-align:right;background:transparent;border:0;color:var(--txt);
+    font:inherit;padding:7px 10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+  ol.ch button:hover{background:#182942}
+  ol.ch .t{color:var(--gold);font-variant-numeric:tabular-nums;font-size:14px}
+  .src{font-size:13px;color:var(--mut)}
+  .src a{color:#8fd3ff;text-decoration:none;word-break:break-all}
+  .src li{margin-bottom:4px}
+  .note{font-size:14px;color:var(--mut);margin-top:14px}
+  .badge{display:inline-block;background:#123; border:1px solid #1e344c;color:var(--sky);
+    border-radius:8px;padding:2px 9px;font-size:13px;margin-inline-end:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">السلامة لإنتاج المواد التعليمية</span>
+    <span class="pill">سلسلة الحاسب الآلي</span>
+    <span class="pill">الحلقة ٢ من ٣</span>
+  </header>
+
+  <h1>الحلقة ٢ — جوّه الجهاز</h1>
+  <p class="sub">التعريف والبيانات والمعلومات والمميزات وأنواع الحاسبات حسب الحجم ووحدات الإدخال والإخراج.
+     مدة الحلقة ١١:٢٠ — الصور كلها حقيقية، والمصادر مذكورة في آخر الفيديو وأسفل الصفحة.</p>
+
+  <div class="player">
+    <video id="v" controls preload="metadata" playsinline poster="">
+      <source src="ep2.mp4" type="video/mp4">
+      متصفحك ما بيدعمش تشغيل الفيديو.
+    </video>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>فصول الحلقة</h2>
+      <ol class="ch" id="ch"></ol>
+    </div>
+    <div class="card">
+      <h2>عن الحلقة</h2>
+      <p><span class="badge">٨ فصول</span><span class="badge">٣ أسئلة مراجعة</span><span class="badge">٥٩ مشهد</span></p>
+      <p class="note">الحلقة مبنية على ملف «مكونات الحاسب الآلي» (٧٩ شريحة)، والحلقة دي بتغطي الشرائح ٣–٢٤.
+      الحلقة ٢: جوّه الجهاز (التخزين والمعالج والذاكرة والكروت والكابلات والبرمجيات). الحلقة ٣: ويندوز عملي.</p>
+      <p class="note">الصور من ويكيميديا كومنز بترخيص حر + صور منتجات من الشركات المصنعة، وكلها موثّقة في قسم المصادر.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h2>المصادر</h2>
+    <ul class="src" id="src"></ul>
+  </div>
+</div>
+
+<script>
+const chapters = [
+  ["المقدمة", 0],
+  ["وحدات التخزين", 40],
+  ["وحدة المعالجة المركزية", 133],
+  ["الذاكرة", 211],
+  ["كروت الأجهزة", 263],
+  ["وحدة الطاقة", 313],
+  ["الكابلات", 362],
+  ["وحدات قياس البيانات", 421],
+  ["المكونات البرمجية", 461],
+  ["الخلاصة", 574],
+];
+const v = document.getElementById('v');
+const chEl = document.getElementById('ch');
+chapters.forEach(([name, sec]) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  const m = String(Math.floor(sec/60)).padStart(1,'0');
+  const s = String(sec%60).padStart(2,'0');
+  b.innerHTML = `<span>${name}</span><span class="t">${m}:${s}</span>`;
+  b.onclick = () => { v.currentTime = sec; v.play(); window.scrollTo({top:0,behavior:'smooth'}); };
+  li.appendChild(b); chEl.appendChild(li);
+});
+
+const SRC = ["04.jpg — Wikimedia Commons", "03.jpg — Wikimedia Commons", "Seagate BarraCuda Compute 2TB 3.5-inch SATA HDD - bottom view (circuit board).jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_bottom_view_(circuit_board).jpg", "Seagate BarraCuda Compute 2TB 3.5-inch SATA HDD - top view.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg", "WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg", "StorageTekCD-ROM.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:StorageTekCD-ROM.jpg", "AFIS BILLBOARD POSTERS. SAFEGUARD CLASSIFIED INFORMATION-LETHAL WEAPONS. DEFENSE BILLBOARD -106 DD-SC-00-02392.jpg — Public domain — https://commons.wikimedia.org/wiki/File:AFIS_BILLBOARD_POSTERS._SAFEGUARD_CLASSIFIED_INFORMATION-LETHAL_WEAPONS._DEFENSE_BILLBOARD_-106_DD-SC-00-02392.jpg", "2002061401 Regenbogeneffekt CD 2002.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2002061401_Regenbogeneffekt_CD_2002.jpg", "2008Computex DnI Award SIG Swing Duo Series.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2008Computex_DnI_Award_SIG_Swing_Duo_Series.jpg", "2TB_WD_Elements_Portable_1_2016-07-03.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:2TB_WD_Elements_Portable_1_2016-07-03.jpg", "00.jpg — Wikimedia Commons", "00.jpg — Wikimedia Commons", "01.jpg — Wikimedia Commons", "02.jpg — Wikimedia Commons", "03.jpg — Wikimedia Commons", "12-03-20-archenhold-oberschule-by-RalfR-27.jpg — FAL — https://commons.wikimedia.org/wiki/File:12-03-20-archenhold-oberschule-by-RalfR-27.jpg", "04.jpg — Wikimedia Commons", "01.jpg — Wikimedia Commons", "02.jpg — Wikimedia Commons", "03.jpg — Wikimedia Commons", "04.jpg — Wikimedia Commons", "Asus_Strix_RTX_4090.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg", "2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(1).jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(1).jpg", "At Manchester 2006 063.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:At_Manchester_2006_063.jpg", "Networking card yes it runs with NetWare.jpg — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Networking_card_yes_it_runs_with_NetWare.jpg", "ATX_Computer_power_supply_unit.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg", "PC_PSU_400W_12V2_80plus_active_PFC_IMG_1068.JPG — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:PC_PSU_400W_12V2_80plus_active_PFC_IMG_1068.JPG", "ASUS_SATA_cable_14G000130223.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:ASUS_SATA_cable_14G000130223.jpg", "SATA_power_cable.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:SATA_power_cable.jpg", "Marvell 88i8030-TBC DF87422.2 0429 B6P F4070382 TAIWAN T3.jpg — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Marvell_88i8030-TBC_DF87422.2_0429_B6P_F4070382_TAIWAN_T3.jpg", "HK KTD 觀塘 Kwun Tong 開源道 68 Hoi Yuen Road 觀塘廣場 Kwun Tong Plaza shop electric parts June 2021 SS2.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HK_KTD_%E8%A7%80%E5%A1%98_Kwun_Tong_%E9%96%8B%E6%BA%90%E9%81%93_68_Hoi_Yuen_Road_%E8%A7%80%E5%A1%98%E5%BB%A3%E5%A0%B4_Kwun_Tong_Plaza_shop_electric_parts_June_2021_SS2.jpg", "01.jpg — Wikimedia Commons", "LibreOffice_Calc_6.4.png — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:LibreOffice_Calc_6.4.png", "20160429 Diplohack Brussel (26769008575).jpg — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:20160429_Diplohack_Brussel_(26769008575).jpg", "Windows_computer.jpeg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Windows_computer.jpeg", "Desktop_Ubuntu_20.04.png — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Desktop_Ubuntu_20.04.png", "Win11ScreenshotMenu.png — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Win11ScreenshotMenu.png", "Firefox_96_screenshot.png — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Firefox_96_screenshot.png", "DOSBox_Deutsch.png — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:DOSBox_Deutsch.png", "Macbook_Air_1.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Macbook_Air_1.jpg", "365_Mirosoft_Word_97.jpg — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:365_Mirosoft_Word_97.jpg", "Excel_Mac_2016.png — Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Excel_Mac_2016.png", "00.jpg — Wikimedia Commons", "02.jpg — Wikimedia Commons"];
+const srcEl=document.getElementById('src');
+SRC.forEach(t=>{const li=document.createElement('li'); li.textContent=t; srcEl.appendChild(li);});
+</script>
+</body>
+</html>
